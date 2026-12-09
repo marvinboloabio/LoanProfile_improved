@@ -1,0 +1,110 @@
+<!--%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%-->
+<!-- Author: Marvin H. Boloabio | Loan Profile main page UI
+     Rename to .jsp for the ${...} placeholders below to be resolved by the server.
+     Opened as a plain .html file it runs in demo mode with sample data. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body data-context-path="${pageContext.request.contextPath}" data-borrower-id="${borrowerId}">
+<main class="page">
+
+    <header class="profile">
+        <div class="profile-main">
+            <h1>Loan Profile</h1>
+            <div class="fields">
+                <div class="field field-id"><label for="txtBorrowerId">Borrower ID</label>
+                    <input type="text" id="txtBorrowerId" readonly></div>
+                <div class="field"><label for="txtBorrowerName">Borrower Name</label>
+                    <input type="text" id="txtBorrowerName" readonly></div>
+            </div>
+        </div>
+        <img src="images/pexels-pixabay-220453.jpg" alt="Borrower photo" class="photo" width="300" height="300">
+    </header>
+
+    <section aria-labelledby="h-loans">
+        <h2 id="h-loans" class="band">Loans <small>Borrower's current accounts</small></h2>
+        <div class="table-wrap">
+            <table id="currentAccountsTbl">
+                <thead><tr><th>#</th><th>Account</th><th class="num">Credit Limit</th><th class="num">Balance</th><th class="center">Action</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section aria-labelledby="h-deferred">
+        <h2 id="h-deferred" class="band">Deferred Credits</h2>
+        <div class="table-wrap">
+            <table id="deferredCreditsTbl">
+                <thead><tr><th>#</th><th>Account</th><th class="num">Balance</th><th class="center">Action</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </section>
+
+    <form class="arrangement" id="frmPaymentArrangement">
+        <label for="txtPaymentArrangement">Payment Arrangement</label>
+        <textarea id="txtPaymentArrangement" rows="4"></textarea>
+        <button type="submit" class="btn btn-dark">Edit</button>
+    </form>
+
+    <section class="docs" aria-label="Borrower documents">
+        <figure><figcaption>Valid ID #1</figcaption><img src="images/pexels-pixabay-220453.jpg" alt="Valid ID 1" loading="lazy"></figure>
+        <figure><figcaption>Valid ID #2</figcaption><img src="images/pexels-pixabay-220453.jpg" alt="Valid ID 2" loading="lazy"></figure>
+        <figure><figcaption>Signature Specimen</figcaption><img src="images/signature.png" alt="Signature specimen" loading="lazy" class="sig"></figure>
+    </section>
+
+    <div class="actions">
+        <button type="button" class="btn btn-dark" id="btnEditCredit" data-toggle="modal" data-target="#creditModal">Edit Credit Limit</button>
+        <button type="button" class="btn btn-dark" id="btnPrintAtm">Print ATM History</button>
+        <button type="button" class="btn btn-dark" id="btnEditProfile">Edit Profile</button>
+        <button type="button" class="btn btn-dark" id="btnBack" onclick="history.back()">Go Back</button>
+    </div>
+</main>
+
+<!-- Edit credit limit -->
+<div class="modal fade" id="creditModal" tabindex="-1" role="dialog" aria-labelledby="creditTitle" aria-hidden="true">
+    <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title" id="creditTitle">Edit Credit Limit</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>
+        <div class="modal-body">
+            <div class="form-group"><label for="selLoan">Select Loan</label><select class="form-control" id="selLoan"></select></div>
+            <div class="form-group"><label for="txtNewCreditLimit">New Credit Limit</label>
+                <input type="number" min="0" step="0.01" class="form-control" id="txtNewCreditLimit" placeholder="Enter new credit limit">
+                <div class="invalid-feedback">Enter a valid amount.</div></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-dark" id="btnSaveCredit">Save</button></div>
+    </div></div>
+</div>
+
+<!-- Edit loans -->
+<div class="modal fade" id="loanModal" tabindex="-1" role="dialog" aria-labelledby="loanTitle" aria-hidden="true">
+    <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title" id="loanTitle">Edit Loans</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>
+        <div class="modal-body">
+            <table class="table table-bordered mb-0">
+                <thead><tr><th>Loan Date</th><th class="text-right">Loan Amount</th></tr></thead>
+                <tbody id="loanModalBody"></tbody>
+            </table>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-dark" id="btnProceedLoan">Proceed</button>
+            <button type="button" class="btn btn-outline-dark" data-dismiss="modal">Cancel</button>
+        </div>
+    </div></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.1/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="loanProfile.js"></script>
+</body>
+</html>
